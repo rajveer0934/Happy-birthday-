@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! — A Magical Celebration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fixed Multi-Layer Parallax Sky & Ambient Decorations -->
+    <div class="sky-backdrop" aria-hidden="true">
+        <div class="aurora-glow aurora-pink" data-parallax-mouse="0.02"></div>
+        <div class="aurora-glow aurora-purple" data-parallax-mouse="-0.025"></div>
+        <div class="aurora-glow aurora-blue" data-parallax-mouse="0.018"></div>
+        <div class="aurora-glow aurora-gold" data-parallax-mouse="-0.015"></div>
+
+        <!-- Parallax Star Layers (Populated by JS for varied depth) -->
+        <div class="parallax-layer stars-far" id="stars-far" data-parallax-scroll="0.12" data-parallax-mouse="0.01"></div>
+        <div class="parallax-layer stars-mid" id="stars-mid" data-parallax-scroll="0.24" data-parallax-mouse="0.022"></div>
+        <div class="parallax-layer stars-near" id="stars-near" data-parallax-scroll="0.38" data-parallax-mouse="0.035"></div>
+
+        <!-- Parallax Floating Pastel Clouds -->
+        <div class="parallax-layer clouds-layer" data-parallax-scroll="0.18" data-parallax-mouse="0.02">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+            <div class="cloud cloud-4"></div>
+        </div>
+
+        <!-- Parallax Birthday Bunting & Depth Ornaments -->
+        <div class="parallax-layer decor-layer" data-parallax-scroll="0.3" data-parallax-mouse="0.03">
+            <div class="bunting bunting-left">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="bunting bunting-right">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="floating-orb orb-1"></div>
+            <div class="floating-orb orb-2"></div>
+            <div class="floating-orb orb-3"></div>
+        </div>
+    </div>
+
+    <!-- Continuous & Interactive Floating Balloons Layer -->
+    <div class="balloons-stage" id="balloons-stage" aria-hidden="true"></div>
+
+    <!-- Party Popper Cannons & Full-Screen Confetti Overlay -->
+    <div class="celebration-overlay" id="celebration-overlay" aria-hidden="true">
+        <div class="popper popper-left" id="popper-left">
+            <div class="popper-cone"></div>
+            <div class="popper-rim"></div>
+            <div class="popper-flash"></div>
+        </div>
+        <div class="popper popper-right" id="popper-right">
+            <div class="popper-cone"></div>
+            <div class="popper-rim"></div>
+            <div class="popper-flash"></div>
+        </div>
+        <div class="confetti-stage" id="confetti-stage"></div>
+    </div>
+
+    <!-- Floating Glassmorphic Navigation -->
+    <header class="site-header">
+        <nav class="glass-nav" aria-label="Birthday Sections">
+            <a href="#hero" class="nav-link active">Surprise</a>
+            <a href="#cake-section" class="nav-link">Make a Wish</a>
+            <a href="#memories" class="nav-link">Memories</a>
+            <a href="#message-section" class="nav-link">Message</a>
+            <a href="#finale" class="nav-link">Finale</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             SECTION 1: HERO — BIRTHDAY SURPRISE
+             ========================================================= -->
+        <section id="hero" class="section hero-section">
+            <!-- Hero Side Balloon Clusters (Parallax Depth) -->
+            <div class="hero-side-balloons hero-balloons-left" data-parallax-scroll="-0.15" data-parallax-mouse="0.04" aria-hidden="true">
+                <div class="static-balloon b-pink clickable-balloon" title="Pop me!">
+                    <span class="balloon-shine"></span>
+                    <span class="balloon-string"></span>
+                </div>
+                <div class="static-balloon b-gold clickable-balloon" title="Pop me!">
+                    <span class="balloon-shine"></span>
+                    <span class="balloon-string"></span>
+                </div>
+                <div class="static-balloon b-blue clickable-balloon" title="Pop me!">
+                    <span class="balloon-shine"></span>
+                    <span class="balloon-string"></span>
+                </div>
+            </div>
+
+            <div class="hero-side-balloons hero-balloons-right" data-parallax-scroll="-0.18" data-parallax-mouse="-0.04" aria-hidden="true">
+                <div class="static-balloon b-purple clickable-balloon" title="Pop me!">
+                    <span class="balloon-shine"></span>
+                    <span class="balloon-string"></span>
+                </div>
+                <div class="static-balloon b-pink clickable-balloon" title="Pop me!">
+                    <span class="balloon-shine"></span>
+                    <span class="balloon-string"></span>
+                </div>
+                <div class="static-balloon b-gold clickable-balloon" title="Pop me!">
+                    <span class="balloon-shine"></span>
+                    <span class="balloon-string"></span>
+                </div>
+            </div>
+
+            <div class="hero-card glass-panel reveal-on-scroll is-visible" data-parallax-mouse="0.012">
+                <div class="hero-badge">
+                    <span class="sparkle-icon">✦</span>
+                    <span>A Magical Celebration</span>
+                    <span class="sparkle-icon">✦</span>
+                </div>
+
+                <h1 class="hero-title" aria-label="HAPPY BIRTHDAY!">
+                    <span class="title-gradient">HAPPY BIRTHDAY!</span>
+                </h1>
+
+                <p class="birthday-person">
+                    <span class="to-label">Dearest</span>
+                    <span class="glowing-name" id="birthday-name">Satyam</span>
+                </p>
+
+                <p class="hero-subtitle">Today is all about YOU!</p>
+
+                <!-- Animated Hero Birthday Cake Illustration -->
+                <div class="hero-cake-illustration" aria-hidden="true">
+                    <div class="hero-cake-aura"></div>
+                    <div class="mini-candles">
+                        <span class="mini-candle"><i class="mini-flame"></i></span>
+                        <span class="mini-candle"><i class="mini-flame"></i></span>
+                        <span class="mini-candle"><i class="mini-flame"></i></span>
+                    </div>
+                    <div class="mini-tier mini-tier-top">
+                        <div class="mini-icing"></div>
+                    </div>
+                    <div class="mini-tier mini-tier-bottom">
+                        <div class="mini-icing"></div>
+                    </div>
+                    <div class="mini-plate"></div>
+                </div>
+
+                <div class="hero-actions">
+                    <button type="button" class="btn-primary surprise-btn" id="surprise-btn">
+                        <span class="btn-glow"></span>
+                        <span class="btn-text">Click for Surprise 🎉</span>
+                    </button>
+                    <p class="surprise-hint" id="surprise-hint">Tip: Click floating balloons to pop them!</p>
+                </div>
+            </div>
+
+            <a href="#cake-section" class="scroll-cue" aria-label="Scroll to Birthday Cake">
+                <span>Scroll to Celebrate</span>
+                <span class="scroll-arrow">↓</span>
+            </a>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: THREE-LAYER BIRTHDAY CAKE & MAKE A WISH
+             ========================================================= -->
+        <section id="cake-section" class="section cake-section" data-balloon-burst="3">
+            <div class="section-inner reveal-on-scroll">
+                <span class="section-eyebrow">Make Your Wish</span>
+                <h2 class="section-title">The Birthday Cake</h2>
+                <p class="section-lead">Close your eyes, take a deep breath, and blow out the glowing candles.</p>
+
+                <div class="cake-stage glass-panel">
+                    <div class="cake-glow-backdrop" aria-hidden="true"></div>
+
+                    <!-- Three-Layer Animated Birthday Cake -->
+                    <div class="three-layer-cake" id="birthday-cake" role="img" aria-label="Three-layer birthday cake with glowing candles">
+                        <!-- 5 Candles with Flickering Flames & Smoke Wisps -->
+                        <div class="candles-row" id="candles-row">
+                            <div class="candle">
+                                <div class="smoke"></div>
+                                <div class="flame-wrap">
+                                    <div class="flame-halo"></div>
+                                    <div class="flame"></div>
+                                </div>
+                                <div class="wick"></div>
+                                <div class="candle-body candle-pink"></div>
+                            </div>
+                            <div class="candle">
+                                <div class="smoke"></div>
+                                <div class="flame-wrap">
+                                    <div class="flame-halo"></div>
+                                    <div class="flame"></div>
+                                </div>
+                                <div class="wick"></div>
+                                <div class="candle-body candle-blue"></div>
+                            </div>
+                            <div class="candle candle-tall">
+                                <div class="smoke"></div>
+                                <div class="flame-wrap">
+                                    <div class="flame-halo"></div>
+                                    <div class="flame"></div>
+                                </div>
+                                <div class="wick"></div>
+                                <div class="candle-body candle-gold"></div>
+                            </div>
+                            <div class="candle">
+                                <div class="smoke"></div>
+                                <div class="flame-wrap">
+                                    <div class="flame-halo"></div>
+                                    <div class="flame"></div>
+                                </div>
+                                <div class="wick"></div>
+                                <div class="candle-body candle-purple"></div>
+                            </div>
+                            <div class="candle">
+                                <div class="smoke"></div>
+                                <div class="flame-wrap">
+                                    <div class="flame-halo"></div>
+                                    <div class="flame"></div>
+                                </div>
+                                <div class="wick"></div>
+                                <div class="candle-body candle-pink"></div>
+                            </div>
+                        </div>
+
+                        <!-- Top Tier -->
+                        <div class="cake-tier tier-top">
+                            <div class="frosting-top"></div>
+                            <div class="frosting-drips drips-top">
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="sprinkles"></div>
+                        </div>
+
+                        <!-- Middle Tier -->
+                        <div class="cake-tier tier-middle">
+                            <div class="frosting-drips drips-middle">
+                                <span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="cake-ribbon"></div>
+                        </div>
+
+                        <!-- Bottom Tier -->
+                        <div class="cake-tier tier-bottom">
+                            <div class="frosting-drips drips-bottom">
+                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="pearls-trim">
+                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+
+                        <!-- Golden Cake Stand -->
+                        <div class="cake-stand">
+                            <div class="stand-plate"></div>
+                            <div class="stand-stem"></div>
+                            <div class="stand-base"></div>
+                        </div>
+                    </div>
+
+                    <div class="wish-controls">
+                        <button type="button" class="btn-primary wish-btn" id="wish-btn">
+                            <span class="btn-glow"></span>
+                            <span class="btn-text">Make a Wish ✨</span>
+                        </button>
+                        <p class="wish-result" id="wish-result" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: BIRTHDAY MEMORIES PHOTO GALLERY
+             ========================================================= -->
+        <section id="memories" class="section memories-section" data-balloon-burst="4">
+            <div class="section-inner reveal-on-scroll">
+                <span class="section-eyebrow">Golden Moments</span>
+                <h2 class="section-title">Birthday Memories</h2>
+                <p class="section-lead">Every moment shared turns into a treasure worth celebrating forever.</p>
+
+                <div class="memories-grid">
+                    <!-- Memory Card 1 (Replace the placeholder SVG src with your personal photo path, e.g., "photos/memory1.jpg") -->
+                    <article class="memory-card glass-panel reveal-on-scroll">
+                        <div class="memory-frame">
+                            <div class="memory-parallax" data-card-parallax="0.08">
+                                <img
+                                    class="memory-img"
+                                    src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffd6ea'/%3E%3Cstop offset='50%25' stop-color='%23e7d2ff'/%3E%3Cstop offset='100%25' stop-color='%23cde8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23g1)'/%3E%3Ccircle cx='310' cy='70' r='36' fill='%23ffe49e' opacity='0.9'/%3E%3Cpath d='M0 235 Q100 185 210 220 T400 205 L400 300 L0 300 Z' fill='%23d7b4ff' opacity='0.55'/%3E%3Cpath d='M0 260 Q140 225 270 255 T400 245 L400 300 L0 300 Z' fill='%23ffb3d9' opacity='0.55'/%3E%3Ccircle cx='140' cy='125' r='28' fill='%23ff7eb9' opacity='0.85'/%3E%3Ccircle cx='205' cy='105' r='32' fill='%23b589ff' opacity='0.85'/%3E%3Ccircle cx='265' cy='135' r='26' fill='%237cc6ff' opacity='0.85'/%3E%3Ctext x='200' y='215' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='bold' fill='%235a3472'%3EYour Photo Here 01%3C/text%3E%3C/svg%3E"
+                                    alt="Birthday celebration memory placeholder 1">
+                            </div>
+                            <span class="memory-tag">Moment 01</span>
+                        </div>
+                        <div class="memory-caption">
+                            <h3>Pure Joy &amp; Laughter</h3>
+                            <p>Here’s to the smiles that light up every room you walk into.</p>
+                        </div>
+                    </article>
+
+                    <!-- Memory Card 2 -->
+                    <article class="memory-card glass-panel reveal-on-scroll">
+                        <div class="memory-frame">
+                            <div class="memory-parallax" data-card-parallax="-0.06">
+                                <img
+                                    class="memory-img"
+                                    src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d5ebff'/%3E%3Cstop offset='50%25' stop-color='%23edd8ff'/%3E%3Cstop offset='100%25' stop-color='%23ffe9b8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23g2)'/%3E%3Ccircle cx='105' cy='80' r='30' fill='%23fff1b8'/%3E%3Cpolygon points='200,75 215,115 258,115 223,140 236,180 200,155 164,180 177,140 142,115 185,115' fill='%23ffd166' opacity='0.9'/%3E%3Cpath d='M0 245 Q130 205 260 235 T400 220 L400 300 L0 300 Z' fill='%239ecfff' opacity='0.5'/%3E%3Ctext x='200' y='215' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='bold' fill='%234a396b'%3EYour Photo Here 02%3C/text%3E%3C/svg%3E"
+                                    alt="Birthday celebration memory placeholder 2">
+                            </div>
+                            <span class="memory-tag">Moment 02</span>
+                        </div>
+                        <div class="memory-caption">
+                            <h3>Golden Adventures</h3>
+                            <p>May this new chapter bring bold dreams and unforgettable journeys.</p>
+                        </div>
+                    </article>
+
+                    <!-- Memory Card 3 -->
+                    <article class="memory-card glass-panel reveal-on-scroll">
+                        <div class="memory-frame">
+                            <div class="memory-parallax" data-card-parallax="0.07">
+                                <img
+                                    class="memory-img"
+                                    src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g3' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23ffe0f0'/%3E%3Cstop offset='55%25' stop-color='%23fff0c2'/%3E%3Cstop offset='100%25' stop-color='%23e2d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23g3)'/%3E%3Crect x='145' y='95' width='110' height='80' rx='14' fill='%23ff85c0' opacity='0.85'/%3E%3Crect x='190' y='95' width='20' height='80' fill='%23ffe082'/%3E%3Crect x='145' y='125' width='110' height='18' fill='%23ffe082'/%3E%3Ccircle cx='185' cy='85' r='14' fill='none' stroke='%23ffd166' stroke-width='6'/%3E%3Ccircle cx='215' cy='85' r='14' fill='none' stroke='%23ffd166' stroke-width='6'/%3E%3Ctext x='200' y='215' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='bold' fill='%235a3472'%3EYour Photo Here 03%3C/text%3E%3C/svg%3E"
+                                    alt="Birthday celebration memory placeholder 3">
+                            </div>
+                            <span class="memory-tag">Moment 03</span>
+                        </div>
+                        <div class="memory-caption">
+                            <h3>Sweetest Wishes</h3>
+                            <p>Celebrating your kindness, warmth, and all the light you share.</p>
+                        </div>
+                    </article>
+
+                    <!-- Memory Card 4 -->
+                    <article class="memory-card glass-panel reveal-on-scroll">
+                        <div class="memory-frame">
+                            <div class="memory-parallax" data-card-parallax="-0.08">
+                                <img
+                                    class="memory-img"
+                                    src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g4' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e8d4ff'/%3E%3Cstop offset='50%25' stop-color='%23ffd6e8'/%3E%3Cstop offset='100%25' stop-color='%23cce7ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23g4)'/%3E%3Ccircle cx='200' cy='125' r='44' fill='%23ffffff' opacity='0.6'/%3E%3Cpath d='M200 156 C200 156 164 132 164 109 C164 96 175 87 187 87 C194 87 198 91 200 95 C202 91 206 87 213 87 C225 87 236 96 236 109 C236 132 200 156 200 156 Z' fill='%23ff6fa9'/%3E%3Ctext x='200' y='215' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='bold' fill='%235a3472'%3EYour Photo Here 04%3C/text%3E%3C/svg%3E"
+                                    alt="Birthday celebration memory placeholder 4">
+                            </div>
+                            <span class="memory-tag">Moment 04</span>
+                        </div>
+                        <div class="memory-caption">
+                            <h3>Forever Cherished</h3>
+                            <p>Endless reasons to smile today and throughout the year ahead.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: SPECIAL BIRTHDAY MESSAGE (TYPEWRITER)
+             ========================================================= -->
+        <section id="message-section" class="section message-section" data-balloon-burst="3">
+            <div class="section-inner reveal-on-scroll">
+                <span class="section-eyebrow">From the Heart</span>
+                <h2 class="section-title">A Special Note For You</h2>
+
+                <div class="letter-card glass-panel">
+                    <div class="letter-seal" aria-hidden="true">★</div>
+                    <blockquote class="typewriter-quote">
+                        <span id="typewriter-text"></span><span class="typewriter-cursor" id="typewriter-cursor" aria-hidden="true"></span>
+                    </blockquote>
+                    <div class="letter-footer">
+                        <span class="letter-signature">With warmest wishes &amp; celebration ✨</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 5: FINAL CELEBRATION & FIREWORKS
+             ========================================================= -->
+        <section id="finale" class="section finale-section" data-balloon-burst="5">
+            <!-- Fireworks Visual Effects Container -->
+            <div class="fireworks-stage" id="fireworks-stage" aria-hidden="true"></div>
+
+            <div class="section-inner finale-inner reveal-on-scroll">
+                <div class="finale-card glass-panel">
+                    <span class="section-eyebrow">Cheers to You</span>
+                    <h2 class="finale-title">Once Again, Happy Birthday!</h2>
+                    <p class="finale-subtitle">
+                        May the year ahead sparkle brighter than tonight’s sky.
+                    </p>
+
+                    <div class="finale-actions">
+                        <button type="button" class="btn-primary replay-btn" id="replay-btn">
+                            <span class="btn-glow"></span>
+                            <span class="btn-text">Replay Birthday Surprise 🎆</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Crafted with joy, stardust, and birthday magic ✨</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
